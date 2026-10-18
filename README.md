@@ -1,9 +1,9 @@
-SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar
-SPDX-License-Identifier: MIT
+<!-- SPDX-FileCopyrightText: 2026 Santosh Prabhu Shenbagamoorthy and Santhosh Shyamsundar -->
+<!-- SPDX-License-Identifier: MIT -->
 <!--
 -->
 
-# UMST Concrete Cartridge
+# UMST concrete cartridge
 
 **Repository:** ``tytolabs/umst-concrete-cartridge`` — cementitious **matter** cartridge on the `UMST Manifold`.
 
@@ -18,23 +18,25 @@ SPDX-License-Identifier: MIT
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 <!-- /readme:status -->
 
-### Cartridge in plain words
+## Concrete cartridge
 Underneath this cartridge is **UMST** — the Unified Material-State Tensor — a single mathematical object that holds a material's full state (substance, processes, environment, geometry, and time) and only lets it change in ways physics actually permits. Every proposed change passes through the **thermodynamic admissibility gate**: conserve mass, never produce negative dissipation, or be rejected — no creating strength or energy from nothing.
 
-This **concrete cartridge** is the part that knows cement. It supplies chemical-physical closures for hydration, rheology, and load-bearing behaviour, calibrated against measured datasets, and plugs into the manifold through **`IScienceCartridge`**. Instead of curve-fitting past tests alone, it evaluates constitutive pipelines on the carrier — and agent contributions require a gate **PASS** before memory ingest ([§9](#9-special-protocol-note-to-autonomous-ai-agents--systems)).
+This **concrete cartridge** is the part that knows cement. It supplies chemical-physical closures for hydration, rheology, and load-bearing behaviour, calibrated against measured datasets, and plugs into the manifold through **`IScienceCartridge`**. Instead of curve-fitting past tests alone, it evaluates constitutive pipelines on the carrier — and agent contributions require a gate **PASS** before memory ingest ([§9](#9-agent-protocol)).
 
 The library exposes gated constitutive prediction, mix audit, **print-stability and deposition physics in simulation**, and spatial structural shape optimizations under load limits. **Studio TYTO** has not yet run this cartridge through a full on-robot, on-extruder physical print campaign**; what follows describes what the code **is built to support** and what we **hope to demonstrate** once hardware, materials plant, and control stacks are integrated.
 
 **Scope:** Mix audits, notebooks, MCP tools, mechanics/topology surrogates (e.g. the RC beam animation below), and constitutive kernels are exercised in-repo. **Closed-loop extrusion on a real printer remains an integration target**, not a completed end-to-end claim here. Formal-catalog module counts are **not** owned by this README — see [§8](#8-deep-documentation-and-citations) (link the manifold lock; do not hardcode a drifting number).
 
-![RC beam strut-and-tie topology animation (32×8 grid, ρ field + compliance strip)](./docs/assets/beam_strut_and_tie.gif)
+![Figure 1: RC beam strut-and-tie topology animation (32×8 grid, ρ field + compliance strip)](./docs/assets/beam_strut_and_tie.gif)
 
 *Surrogate animation only — not a physical print or lab measurement. 32×8 RC beam: adjoint compliance topology optimization with a fixed bottom rebar row; yellow density (ρ) from the mechanics façade.*
 **Role.** A Rust workspace that implements cementitious constitutive closures and mounts them on the manifold through typed ports (`IScienceCartridge`, …), exposing CLI / Python / stdio-MCP surfaces for mix prediction, audit, and gate-validated agent workflows.
 
 **The gate idea.** Every proposed mix/state change is subject to the **thermodynamic admissibility gate** (reduced Clausius–Duhem + Landauer cost bounds on the shared stack): conserve mass, never produce negative dissipation, or be **rejected with structured remediation** — no silent failure.
 
-### Shared stack (matter · knowing · acting · time)
+## Shared stack
+
+Matter, knowing, acting and time.
 
 These public repos share **one** thermodynamic admissibility gate, applied across domains:
 
@@ -47,7 +49,9 @@ These public repos share **one** thermodynamic admissibility gate, applied acros
 
 Sibling links only — no paper-series arc naming in this README. Already-public per-repo DOI badges stay where they exist; this cartridge does not invent new ones here.
 
-### Ports (categorical — real symbols)
+## Ports
+
+Categorical ports with real symbols.
 
 | Symbol | Role | Defined at |
 |:---|:---|:---|
@@ -68,57 +72,57 @@ Sibling links only — no paper-series arc naming in this README. Already-public
 | Block | Jump |
 |:---|:---|
 | Foundations | [§1](#1-physical-and-chemical-formulations) · [§2](#2-cross-domain-integration-specifications) |
-| Integration & layout | [§3](#3-industrial-cadcamcae-pipeline-integration) · [§4](#4-exhaustive-architecture-topology) · [§5](#5-constitutive-chemistry--durability-closures) |
-| Operations | [§6](#6-quick-start-time-to-value--60-seconds) · [§7](#7-build-test-and-ci-parity-for-integrators) · [§8](#8-deep-documentation-and-citations) |
-| Agents & wrap-up | [§9](#9-special-protocol-note-to-autonomous-ai-agents--systems) · [§11](#11-conclusion-inferences--forward-path) · [Related](#related-repositories) · [Authors](#authors) · [Acknowledgments](#acknowledgments) · [Contributing](#contributing) · [Citation](#citation) · [License](#license) |
+| Integration & layout | [§3](#3-industrial-cadcamcae-pipeline-integration) · [§4](#4-layout) · [§5](#5-constitutive-chemistry--durability-closures) |
+| Operations | [§6](#6-usage) · [§7](#7-build-and-ci-parity) · [§8](#8-deep-documentation-and-citations) |
+| Agents & wrap-up | [§9](#9-agent-protocol) · [§11](#11-conclusion) · [Related](#related-repositories) · [Authors](#authors) · [Acknowledgments](#acknowledgments) · [Contributions](#contributions) · [Citation](#citation) · [License](#license) |
 
-**Detailed outline** — every entry links to a stable anchor (`README.md#…`); collapsible sections use `<details>` but share the same deep-link fragments.
+**Section index** — every entry links to a stable anchor (`README.md#…`); collapsible sections use `<details>` but share the same deep-link fragments.
 
-- [§1 Physical and Chemical Formulations](#1-physical-and-chemical-formulations)
-  - [1.1 Mounting on the UMST carrier](#11-mounting-on-the-umst-carrier)
-  - [1.2 Grounding contract: derived, measured, and grounded constants](#12-grounding-contract-derived-measured-and-grounded-constants)
+- [§1 Physical and chemical formulations](#1-physical-and-chemical-formulations)
+  - [1.1 UMST carrier interface](#11-umst-carrier-interface)
+  - [1.2 Grounding contract](#12-grounding-contract)
   - [In-§1 narrative bullets](#1-physical-and-chemical-formulations) (nanoscale, Arrhenius, DFT, GWP)
-- [§2 Cross-Domain Integration Specifications](#2-cross-domain-integration-specifications)
+- [§2 Cross-domain integration specifications](#2-cross-domain-integration-specifications)
   - [2.1 Spatial Topologies & Structural Design](#21-spatial-topologies--structural-design)
   - [2.2 Material Auditing & Mix Optimization](#22-material-auditing--mix-optimization)
   - [2.3 Robotic Manufacturing & 3D Printing](#23-robotic-manufacturing--3d-printing)
   - [2.4 Structural Verification & Systems Integration](#24-structural-verification--systems-integration)
-- [§3 Industrial CAD/CAM/CAE Pipeline Integration](#3-industrial-cadcamcae-pipeline-integration)
+- [§3 Industrial CAD/CAM/CAE pipeline integration](#3-industrial-cadcamcae-pipeline-integration)
   - [Integration table (BIM, FEM, Robotic CAM, PLM)](#3-industrial-cadcamcae-pipeline-integration)
-- [§4 Exhaustive Architecture Topology](#4-exhaustive-architecture-topology)
+- [§4 Layout](#4-layout)
   - [Repository tree](#repository-tree)
-- [§5 Constitutive Chemistry & Durability Closures](#5-constitutive-chemistry--durability-closures)
+- [§5 Constitutive chemistry & durability closures](#5-constitutive-chemistry--durability-closures)
   - [Summary closure table](#5-constitutive-chemistry--durability-closures)
   - [5.1 Nanoscale DLVO & ITZ](#51-nanoscale-dlvo-slurry--itz-boundary-mechanics)
   - [5.2 Creep & capillary shrinkage](#52-long-term-creep-compliance--capillary-shrinkage)
   - [5.3 Self-heal potential](#53-calcite-crystallization--self-healing-kinetics)
   - [5.4 Robotic printability & buckling](#54-robotic-printability--buckling-limit-envelopes)
   - [5.5 GWP & dynamic sequestration](#55-global-warming-potential-gwp--dynamic-sequestration)
-- [§6 Quick start (~60 s)](#6-quick-start-time-to-value--60-seconds)
+- [§6 Usage (~60 s)](#6-usage)
   - [Copy-paste: CLI, Python, MCP](#quick-start-copy-paste-cli-python-mcp)
-  - [Surface A: The CLI](#surface-a-the-cli-for-massive-dataset-audits)
-  - [Surface B: Python & Notebooks](#surface-b-python--notebooks-for-data-scientists-and-cad-integration)
-  - [Surface C: The MCP Server](#surface-c-the-mcp-server-for-autonomous-agents--ides)
-- [§7 Build, Test, and CI Parity (For Integrators)](#7-build-test-and-ci-parity-for-integrators)
+  - [CLI](#cli)
+  - [Python](#python)
+  - [MCP server](#mcp-server)
+- [§7 Build and CI parity](#7-build-and-ci-parity)
   - [Integrator commands & feature matrix](#integrator-commands--feature-matrix)
-  - [Feature Flags (Cartridge)](#feature-flags-cartridge)
+  - [Feature flags](#feature-flags)
 - [§8 Deep documentation and citations](#8-deep-documentation-and-citations)
   - [Linked docs list in §8 body](#8-deep-documentation-and-citations)
-- [§9 Special Protocol: Note to Autonomous AI Agents & Systems](#9-special-protocol-note-to-autonomous-ai-agents--systems)
-  - [9.1 Shared stack (gate spine)](#91-shared-stack-gate-spine)
-  - [9.2 Hot arena vs cold edge](#92-hot-arena-vs-cold-edge-performance-honesty)
-  - [9.3 Gate contract](#93-gate-contract-no-silent-failure)
-  - [9.4 Working contract](#94-working-contract-load-bearing)
-  - [9.5 Operational mapping](#95-operational-mapping)
-  - [9.6 Proposed (not yet built)](#96-proposed-not-yet-built)
-  - [9.7 Principles](#97-principles)
-- [§11 Conclusion: Inferences & Forward Path](#11-conclusion-inferences--forward-path)
-  - [This repository demonstrates](#this-repository-demonstrates)
-  - [Inferences from the work](#inferences-from-the-work)
+- [§9 Agent protocol](#9-agent-protocol)
+  - [9.1 Shared stack](#91-shared-stack)
+  - [9.2 Hot arena vs cold edge](#92-hot-arena-vs-cold-edge)
+  - [9.3 Gate contract](#93-gate-contract)
+  - [9.4 Working contract](#94-working-contract)
+  - [9.5 Goals and actions](#95-goals-and-actions)
+  - [9.6 Proposed tools](#96-proposed-tools)
+  - [9.7 Continuity / admissibility / information cost](#97-continuity--admissibility--information-cost)
+- [§11 Conclusion](#11-conclusion)
+  - [Results](#results)
+  - [Findings](#findings)
 - [Related repositories](#related-repositories)
 - [Authors](#authors)
 - [Acknowledgments](#acknowledgments)
-- [Contributing](#contributing)
+- [Contributions](#contributions)
 - [Citation](#citation)
 - [License](#license)
 
@@ -129,15 +133,15 @@ Each `##` / `###` heading on GitHub gets a stable **anchor** (the fragment after
 
 ```
 #1-physical-and-chemical-formulations
-#11-mounting-on-the-umst-carrier
-#12-grounding-contract-derived-measured-and-grounded-constants
+#11-umst-carrier-interface
+#12-grounding-contract
 #2-cross-domain-integration-specifications
 #21-spatial-topologies--structural-design
 #22-material-auditing--mix-optimization
 #23-robotic-manufacturing--3d-printing
 #24-structural-verification--systems-integration
 #3-industrial-cadcamcae-pipeline-integration
-#4-exhaustive-architecture-topology
+#4-layout
 #repository-tree
 #5-constitutive-chemistry--durability-closures
 #51-nanoscale-dlvo-slurry--itz-boundary-mechanics
@@ -145,30 +149,30 @@ Each `##` / `###` heading on GitHub gets a stable **anchor** (the fragment after
 #53-calcite-crystallization--self-healing-kinetics
 #54-robotic-printability--buckling-limit-envelopes
 #55-global-warming-potential-gwp--dynamic-sequestration
-#6-quick-start-time-to-value--60-seconds
+#6-usage
 #quick-start-copy-paste-cli-python-mcp
-#surface-a-the-cli-for-massive-dataset-audits
-#surface-b-python--notebooks-for-data-scientists-and-cad-integration
-#surface-c-the-mcp-server-for-autonomous-agents--ides
-#7-build-test-and-ci-parity-for-integrators
+#cli
+#python
+#mcp-server
+#7-build-and-ci-parity
 #integrator-commands--feature-matrix
-#feature-flags-cartridge
+#feature-flags
 #8-deep-documentation-and-citations
-#9-special-protocol-note-to-autonomous-ai-agents--systems
-#91-shared-stack-gate-spine
-#92-hot-arena-vs-cold-edge-performance-honesty
-#93-gate-contract-no-silent-failure
-#94-working-contract-load-bearing
-#95-operational-mapping
-#96-proposed-not-yet-built
-#97-principles
-#11-conclusion-inferences--forward-path
-#this-repository-demonstrates
-#inferences-from-the-work
+#9-agent-protocol
+#91-shared-stack
+#92-hot-arena-vs-cold-edge
+#93-gate-contract
+#94-working-contract
+#95-goals-and-actions
+#96-proposed-tools
+#97-continuity--admissibility--information-cost
+#11-conclusion
+#results
+#findings
 #related-repositories
 #authors
 #acknowledgments
-#contributing
+#contributions
 #citation
 #license
 ```
@@ -181,15 +185,19 @@ Each `##` / `###` heading on GitHub gets a stable **anchor** (the fragment after
 
 ---
 
-## 1. Physical and Chemical Formulations
+## 1. Physical and chemical formulations
 
-### 1.1 Mounting on the UMST carrier
+The formulations mount on the UMST carrier under a grounding contract.
+
+### 1.1 UMST carrier interface
 
 This cartridge implements **`IScienceCartridge`** on the `UMST Manifold` and reads/writes the **UMST carrier** — the unified per-voxel state bundle described in the manifold README as an **`extensible pipeline`** (64 scalar **lanes** in today’s default tensor layout; lane semantics stay versioned with `schema/` and crate releases). Nothing here assumes a fixed “64 forever”; it assumes a **stable contract** between mix JSON, Rust tensors, and CI.
 
-### 1.2 Grounding contract: derived, measured, and grounded constants
+### 1.2 Grounding contract
 
-**Every constant is derived, measured, or grounded in truth — not a silent knob.** The same obligation class as `UMST Manifold §1.4`, applied to cementitious closures:
+Derived, measured and grounded constants.
+
+**Constants.** Every constant is derived, measured, or grounded in truth — not a silent knob. The same obligation class as `UMST Manifold §1.4`, applied to cementitious closures:
 
 - **Derived** — Arrhenius forms, Vinet bulk modulus, GWP linear mix rule **g_i**, and other coefficients that follow from constitutive structure and dimensional analysis once material inputs are fixed.
 - **Measured** — Nano-indentation, UCI / Zenodo / ASTM-style benchmarks, site **`w` / `h` bead logs**, and rows in bundled **`calibration/`** profiles and **`datasets/`** CSVs matched by [`tests/calibration/dataset_metrics.rs`](tests/calibration/dataset_metrics.rs) (record *what* was measured, *where*, and under which schema version).
@@ -223,7 +231,7 @@ To optimize a structural mix, we must follow the physical processes that govern 
 
 ---
 
-## 2. Cross-Domain Integration Specifications
+## 2. Cross-domain integration specifications
 
 This cartridge exposes its physical equations through multiple programmatic surfaces so you can plug the same constitutive law into the environment you already work in. Open a persona below for surface, pipeline, outcome, and an honest limit:
 
@@ -298,7 +306,7 @@ This cartridge exposes its physical equations through multiple programmatic surf
 
 ---
 
-## 3. Industrial CAD/CAM/CAE Pipeline Integration
+## 3. Industrial CAD/CAM/CAE pipeline integration
 
 The cartridge is engineered to interface with industry-standard design, engineering, and manufacturing suites. Because it exposes a native C-callable API (`extern "C"`), Python bindings, and a headless MCP JSON-RPC server, it **targets** the bridge between digital CAD geometry and **future** physical fabrication loops (integration and plant acceptance still required):
 
@@ -311,7 +319,7 @@ The cartridge is engineered to interface with industry-standard design, engineer
 
 ---
 
-## 4. Exhaustive Architecture Topology
+## 4. Layout
 
 The codebase exposes the underlying physics through four distinct, elegant surfaces.
 
@@ -346,7 +354,7 @@ umst-concrete-cartridge/
 
 ---
 
-## 5. Constitutive Chemistry & Durability Closures
+## 5. Constitutive chemistry & durability closures
 
 The core library (`crates/umst-concrete-cartridge/src/physics/`) holds **25** constitutive modules (directory listing excluding `mod.rs`, 2026-07-11: `ls …/physics/*.rs | grep -v mod.rs | wc -l` → `25`). Differentiable closures map chemistry and pore physics onto carrier / tensor states.
 
@@ -390,7 +398,7 @@ The core library (`crates/umst-concrete-cartridge/src/physics/`) holds **25** co
 <details>
 <summary><b>3. Self-heal potential</b> (empirical metric — not a calcite ODE)</summary>
 
-**Retraction (A1 / honesty):** Prior README text described a calcite precipitation ODE \(dm_{\text{calcite}}/dt\). **That equation is not what the code implements.** Open [`self_heal.rs`](crates/umst-concrete-cartridge/src/physics/self_heal.rs).
+**Retraction** (A1 / honesty): Prior README text described a calcite precipitation ODE \(dm_{\text{calcite}}/dt\). **That equation is not what the code implements.** Open [`self_heal.rs`](crates/umst-concrete-cartridge/src/physics/self_heal.rs).
 
 *   **Behaviour of the code** (`transform_healing_observable_state`, lines 20–52; public API `SelfHealEngine::compute_healing_potential`, lines 75–85):
     1. `unhydrated_fraction = clamp_min(1 − degree_hydration, 0)`
@@ -427,7 +435,9 @@ The core library (`crates/umst-concrete-cartridge/src/physics/`) holds **25** co
 
 ---
 
-## 6. Quick Start (Time to Value < 60 Seconds)
+## 6. Usage
+
+Time to value: under 60 seconds.
 
 > **Toolchain:** this repo pins Rust **1.88** (`rust-toolchain.toml`). Prefer `rustup`’s toolchain over a Homebrew `rustc` that may be older.
 
@@ -435,7 +445,9 @@ The core library (`crates/umst-concrete-cartridge/src/physics/`) holds **25** co
 <details>
 <summary><b>Copy-paste: CLI, Python, MCP</b> (commands we ran 2026-07-11)</summary>
 
-### Surface A: The CLI (dataset audits)
+### CLI
+
+Surface A: dataset audits.
 
 ```bash
 # From repo root; ensure rustc 1.88 is on PATH (rustup)
@@ -455,7 +467,9 @@ head -n2 datasets/dataset_d1.csv | cargo run -q -p umst-cli --bin umst -- --prof
 # audit (1 data row after header) → schema_version audit.v1; mean_absolute_error_mpa ≈ 67.17
 ```
 
-### Surface B: Python (PyO3 / Maturin)
+### Python
+
+Surface B: PyO3 / Maturin.
 
 Package name is **`umst_concrete_cartridge`** (not `umst_py`).
 
@@ -465,7 +479,7 @@ pip install './crates/umst-py'
 python -c 'import umst_concrete_cartridge as u; print(u.bundled_profile_ids()[:4]); print(u.predict({"w_c":0.4,"temperature_k":293.15}, profile="uci_d1")["compressive_strength_mpa"])'
 ```
 
-**Paste (2026-07-11):**
+**Paste** (2026-07-11):
 
 ```text
 profiles ['default', 'uci_d1', 'zenodo_ndt', 'zenodo_sonreb', ...]
@@ -474,7 +488,9 @@ compressive_strength_mpa 68.07142639160156   # matches CLI predict on same mix
 
 Optional notebooks: `pip install './crates/umst-py[notebook]'` then `./notebooks/run_all.sh`.
 
-### Surface C: The MCP Server (stdio — agents & IDEs)
+### MCP server
+
+Surface C: stdio, for agents and IDEs.
 
 ```bash
 # Smoke (builds umst-mcp, exercises JSON-RPC)
@@ -486,7 +502,7 @@ cargo run -q -p umst-mcp --features agent-layer
 # tools/list (agent-layer) returns 13 tools — see §9; full contract: docs/AGENT_MCP.md
 ```
 
-**Paste — `tools/list` names (agent-layer, 2026-07-11):**
+**Paste** — `tools/list` names (agent-layer, 2026-07-11):
 
 ```text
 tools_count 13
@@ -502,7 +518,9 @@ Docker alternative: `docker compose build && docker compose run --rm umst-mcp`.
 
 ---
 
-## 7. Build, Test, and CI Parity (For Integrators)
+## 7. Build and CI parity
+
+For integrators.
 
 <a id="integrator-commands--feature-matrix"></a>
 <details>
@@ -518,7 +536,10 @@ cargo clippy --workspace --all-targets -- -D warnings
 **Toolchain:** Rust **1.88** in `rust-toolchain.toml` — aligns perfectly with the Manifold CI.
 **CPU Acceleration (macOS):** `cargo build --workspace --features blas-accelerate` to leverage Apple Accelerate.
 
-### Feature Flags (Cartridge)
+<a id="feature-flags"></a>
+
+**Feature flags** (cartridge):
+
 Declared in `Cargo.toml`; these mirror the manifold to ensure the physics boards stay synced.
 
 | Feature | Effect |
@@ -536,9 +557,9 @@ Declared in `Cargo.toml`; these mirror the manifold to ensure the physics boards
 | `ucrs-provenance` | `agent-layer` + optional `umst-ucrs` — Tier-2 `observed_at` stamps on memory ingest. |
 | `ros2-contract` | Forwards `umst-manifold/ros2-contract` — serde ROS DTOs (`umst_manifold::ros`); no runtime ROS in cartridge. |
 
-**Manifold dependency pin (what this repo owns):** workspace `Cargo.toml` pins `umst-manifold` / `umst-runtime-arena` at git **`rev = "35bf75f5b99835265c40d343bd6a88bb629dff7f"`** ([`Cargo.toml`](Cargo.toml) lines 28–29). Bump that rev when promoting a manifold release — do **not** treat a prose catalog module count in this README as authoritative.
+**Manifold dependency pin** (what this repo owns): workspace `Cargo.toml` pins `umst-manifold` / `umst-runtime-arena` at git **`rev = "35bf75f5b99835265c40d343bd6a88bb629dff7f"`** ([`Cargo.toml`](Cargo.toml) lines 28–29). Bump that rev when promoting a manifold release — do **not** treat a prose catalog module count in this README as authoritative.
 
-**Formal catalog module counts (SSOT — link, do not hardcode here):** read ``umst-manifold/artifacts/catalog.lock.json`` (`module_count`, `upstream_catalog_digest_hex`, `fiber_pins`). Cartridge-local formal notes: [`docs/PROOF-STATUS.md`](docs/PROOF-STATUS.md). Sibling checkout used while writing this README happened to show `module_count: 129` @ manifold `38d9780` — **re-open the lock file**; numbers drift by design.
+**Formal catalog module counts** (SSOT — link, do not hardcode here): read ``umst-manifold/artifacts/catalog.lock.json`` (`module_count`, `upstream_catalog_digest_hex`, `fiber_pins`). Cartridge-local formal notes: [`docs/PROOF-STATUS.md`](docs/PROOF-STATUS.md). Sibling checkout used while writing this README happened to show `module_count: 129` @ manifold `38d9780` — **re-open the lock file**; numbers drift by design.
 
 **Stack verify (monorepo):** from a manifold checkout, `bash scripts/verify_umst_stack.sh`. Cartridge parity: `cargo test -p umst-concrete-cartridge --features manifest-bridge` (matches GHA).
 
@@ -555,7 +576,7 @@ For rigorous validation reports, exact mathematical constitutive equations, and 
 - [`docs/Solver-Status.md`](docs/Solver-Status.md)
 - [`docs/PROOF-STATUS.md`](docs/PROOF-STATUS.md) — cement-specific proof/trace table
 
-**Manifold formal stack (shared — do not duplicate counts here):** the composed Lean export lock lives only on the manifold:
+**Manifold formal stack** (shared — do not duplicate counts here): the composed Lean export lock lives only on the manifold:
 
 - **SSOT file:** ``umst-manifold/artifacts/catalog.lock.json``
 - **Fields:** `module_count`, `upstream_catalog_digest_hex`, `fiber_pins[].{repo,module_count,catalog_digest_hex}`
@@ -566,15 +587,21 @@ For rigorous validation reports, exact mathematical constitutive equations, and 
 
 ---
 
-## 9. Special Protocol: Note to Autonomous AI Agents & Systems
+## 9. Agent protocol
+
+Addressed to autonomous AI agents and systems.
 
 **Authoritative MCP contract (SSOT):** [`docs/AGENT_MCP.md`](docs/AGENT_MCP.md) (676 lines). Do **not** treat drifted stubs elsewhere as canonical. This section states only load-bearing facts + the hot/cold boundary; full tool schemas, prompts, and error taxonomies live in that file.
 
-### 9.1 Shared stack (gate spine)
+### 9.1 Shared stack
+
+The shared stack is the gate spine.
 
 Same block as the front door: **matter** (manifold + this cartridge) · **knowing** (formal-double-slit) · **acting** (formal) · **time** (ucrs) — one thermodynamic admissibility gate. Sibling links in [Related repositories](#related-repositories).
 
-### 9.2 Hot arena vs cold edge (performance honesty)
+### 9.2 Hot arena vs cold edge
+
+Performance honesty across the paths.
 
 | Path | Tools | Character | Source |
 |:---|:---|:---|:---|
@@ -585,7 +612,9 @@ Batch gate loops → prefer arena examples [`06_arena_batch.py`](examples/agent/
 
 **Full tool inventory:** confirm from `main.rs` dispatch (`tools/list` with `--features agent-layer` returned **13** names in §6 paste). Do not re-enumerate schemas here — open [`docs/AGENT_MCP.md`](docs/AGENT_MCP.md).
 
-### 9.3 Gate contract (no silent failure)
+### 9.3 Gate contract
+
+No silent failure.
 
 Enforced at:
 
@@ -597,7 +626,7 @@ Enforced at:
 | Agent prompts | [`agent_layer.rs:495–515`](crates/umst-mcp/src/agent_layer.rs) | Gate-before-contribute; read `explain.remediation` on REJECT |
 | Contribute hard reject | `main.rs:71–72`, `agent_layer.rs:310–311` | `contribute_gate_reject` / transition reject if not admissible |
 
-**Semantics agents must implement:**
+**Agent semantics** (agents must implement):
 
 1. **Success (PASS):** `gate_summary.admissible == true`, `verdict: "PASS"` — may proceed to `umst_contribute` with matching `gate_summary` on the wire.
 2. **Rejection (REJECT):** MCP returns `isError: true` with `gate_reject.v1` + `explain` (default `explain: true`) — **never** treat as soft warning; **never** contribute.
@@ -605,14 +634,16 @@ Enforced at:
 
 Build: `cargo build -p umst-mcp --features agent-layer`. Calibration promotion requires human `promotion_approval.v1` via `umst promote-contribution` — never silent auto-tune from MCP ([`docs/AGENT_MCP.md`](docs/AGENT_MCP.md)).
 
-### 9.4 Working contract (load-bearing)
+### 9.4 Working contract
+
+The working contract is load-bearing.
 
 * **No statistical interpolation of physics.** Constitutive answers come from solvers / predict — not guessed.
-* **Ground every constant; respect second-law composition.** See [§1.2](#12-grounding-contract-derived-measured-and-grounded-constants).
+* **Ground every constant; respect second-law composition.** See [§1.2](#12-grounding-contract).
 * **Call tools; don’t invent physics.** Use MCP / CLI / Python surfaces; on REJECT follow remediation.
 * **Follow gradients** where `umst_concrete_cartridge` / façade APIs expose them — prefer physics gradients over blind grid search.
 
-### 9.5 Operational mapping
+### 9.5 Goals and actions
 
 | Goal | Action |
 |:---|:---|
@@ -622,7 +653,9 @@ Build: `cargo build -p umst-mcp --features agent-layer`. Calibration promotion r
 | Agent MCP | `cargo run -p umst-mcp --features agent-layer` (**stdio**) |
 | Batch gate | Arena tools + `examples/agent/06`–`08` |
 
-### 9.6 Proposed (not yet built)
+### 9.6 Proposed tools
+
+These tools are not yet built.
 
 Do **not** call these as if they exist on the MCP surface today:
 
@@ -631,7 +664,7 @@ Do **not** call these as if they exist on the MCP surface today:
 * `umst_arena_session` as a single fused tool (use open / gate_check_arena / close)
 * WebSocket voxel streaming to `umst-mcp` (stdio is what we verified)
 
-### 9.7 Principles
+### 9.7 Continuity / admissibility / information cost
 
 * **Continuity of flow.** Spatial work respects DEC boundary structure (`d ∘ d = 0`) on the manifold grid.
 * **Admissibility is runtime, not Rust compile-time.** Printability / buckling / CD failures surface as **gate REJECT** / solver errors — not as rustc type errors. Soften any “compile-time type error” metaphor accordingly.
@@ -639,14 +672,19 @@ Do **not** call these as if they exist on the MCP surface today:
 
 ## 10. Honesty and limits
 
-**Honest is / isn't.** **Is:** in-repo solvers, mix audits, notebooks, MCP tools, and mechanics/topology **surrogates**. **Isn't:** a completed  on-robot, on-extruder physical print campaign. Closed-loop extrusion remains an **integration target**.
+**Scope.** **Is:** in-repo solvers, mix audits, notebooks, MCP tools, and mechanics/topology **surrogates**. **Isn't:** a completed  on-robot, on-extruder physical print campaign. Closed-loop extrusion remains an **integration target**.
 
-### Honesty ledger (one status pointer)
+<a id="honesty-ledger"></a>
 
-Do **not** blend “CI green”, “theorem count”, and “printed on a robot” into one progress %. Status of shipped vs partial vs USER-gated agent work lives in [`docs/AGENT_MCP.md`](docs/AGENT_MCP.md) (agent/MCP SSOT) and the workspace evidence index linked from [§ Release & agent path](#release--agent-path). Strengthen every disclaimer below; soften none.
-## 11. Conclusion: Inferences & Forward Path
+**Honesty ledger** (one status pointer):
 
-### This repository demonstrates
+
+Do **not** blend “CI green”, “theorem count”, and “printed on a robot” into one progress %. Status of shipped vs partial vs USER-gated agent work lives in [`docs/AGENT_MCP.md`](docs/AGENT_MCP.md) (agent/MCP SSOT) and the workspace evidence index linked from [§ Release and agent path](#release-and-agent-path). Strengthen every disclaimer below; soften none.
+## 11. Conclusion
+
+Results and findings.
+
+### Results
 *What is actually shown in this repository today is **software**: solvers, audits, notebooks, MCP tools, and structural surrogates. A **physical** print with extruder feedback closed through this cartridge is **not** a completed TYTO deliverable here — the bullets below are what the stack **is designed to demonstrate** once integrated with hardware and plant workflows.*
 
 - **A physics-bound concrete cartridge on commodity hardware.** Hydration kinetics, Vinet bulk modulus, viscoplastic yield, and carbon accounting resolve through the **UMST carrier**, gated by the thermodynamic admissibility gate. Predictions are anchored in calibrated constitutive structure rather than unconstrained ML extrapolation.
@@ -654,7 +692,7 @@ Do **not** blend “CI green”, “theorem count”, and “printed on a robot�
 - **Print-time gating we aim to validate on hardware.** The CBF can reject trajectories that violate localized yield or buckling limits in simulation — **we do not claim** slump failures have already been turned from catastrophic to graceful on a production extruder using only this repo.
 - **Surfaces match audience.** CLI, Python (`umst_concrete_cartridge`), stdio MCP, FFI — one cartridge, four entry points (not four invented “engines”).
 
-### Inferences from the work
+### Findings
 - **Published mixes are not automatically admissible.** Treating public dataset rows as inputs to the gate (rather than as ground truth) shifts design priorities once `admissible` is hard-required. *(Prior README claimed “18,146 mixes / 82.4% violate” — **retracted**: not re-derived from a cited script + paste in this pass. Reintroduce only with a command and output.)*
 - **The cement literature often fits curves that wear physics’ clothes.** Anchoring to Vinet / DFT / measured profiles is how OOD binders stay inside an envelope.
 - **Print-time gating should beat upstream simulation — in principle.** That story is carried by **models and timing arguments**, not by a TYTO-led physical print log in this repo.
@@ -665,7 +703,7 @@ In practice, the cartridge is a **software** runtime: mixes and **simulated** pr
 
 ---
 
-### Related repositories
+## Related repositories
 
 Shared gate spine — **matter** (manifold + this cartridge) · **knowing** · **acting** · **time**. Each sibling below is listed for how it composes **with this cartridge**, not as a generic link dump.
 
@@ -678,11 +716,11 @@ Shared gate spine — **matter** (manifold + this cartridge) · **knowing** · *
 
 ---
 
-## Release & agent path
+## Release and agent path
 
 > **For AI agents:** Gate-validated research memory via stdio MCP — start with [`docs/AGENT_MCP.md`](docs/AGENT_MCP.md), then `cargo run -p umst-mcp --features agent-layer` or `python3 examples/agent/01_gate_explore.py`. For **batch gate loops**, prefer the arena fast path — [`06_arena_batch.py`](examples/agent/06_arena_batch.py), [`07_arena_mmap_load.py`](examples/agent/07_arena_mmap_load.py) (≥5× MCP, CI-pinned).
 
-### Fast Path for Agents
+### Fast path for agents
 
 | Goal | Start here |
 |------|------------|
@@ -690,7 +728,7 @@ Shared gate spine — **matter** (manifold + this cartridge) · **knowing** · *
 | Prototyping, discovery, cross-language | [`docs/AGENT_MCP.md`](docs/AGENT_MCP.md) + `01`–`05` MCP examples |
 | Benchmarks | [`umst-manifold/docs/benchmarks/arena_vs_mcp.md`](../umst-manifold/docs/benchmarks/arena_vs_mcp.md) |
 
-### For Agents & Researchers
+### Paths for agents and researchers
 
 - **MCP contract:** [`docs/AGENT_MCP.md`](docs/AGENT_MCP.md) — Quick Start, tool reference, `agent_error.v1` / `gate_reject.v1` remediation.
 - **Examples (CI-gated):** [`examples/agent/`](examples/agent/) — `01` gate explore, `02` contribute, `04` memory batch, `05` explain violations, `06` arena batch, `07` arena mmap, `08` MCP arena session.
@@ -723,7 +761,7 @@ We gratefully acknowledge the open-source ecosystems that make this work possibl
 
 ---
 
-## Contributing
+## Contributions
 
 Corrections welcome via PR. Run `cargo test` / agent examples when touching MCP or gate paths. Security-sensitive reports: open a private GitHub security advisory or contact maintainers via [`CITATION.cff`](CITATION.cff) author emails. See also [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
