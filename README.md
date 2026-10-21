@@ -87,10 +87,8 @@ Categorical ports with real symbols.
   - [2.2 Material Auditing & Mix Optimization](#22-material-auditing--mix-optimization)
   - [2.3 Robotic Manufacturing & 3D Printing](#23-robotic-manufacturing--3d-printing)
   - [2.4 Structural Verification & Systems Integration](#24-structural-verification--systems-integration)
-- [§3 Industrial CAD/CAM/CAE pipeline integration](#3-industrial-cadcamcae-pipeline-integration)
-  - [Integration table (BIM, FEM, Robotic CAM, PLM)](#3-industrial-cadcamcae-pipeline-integration)
-- [§4 Layout](#4-layout)
-  - [Repository tree](#repository-tree)
+- [§3 Industrial CAD/CAM/CAE pipeline integration](#3-industrial-cadcamcae-pipeline-integration) ([Integration table (BIM, FEM, Robotic CAM, PLM)](#3-industrial-cadcamcae-pipeline-integration))
+- [§4 Layout](#4-layout) ([Repository tree](#repository-tree))
 - [§5 Constitutive chemistry & durability closures](#5-constitutive-chemistry--durability-closures)
   - [Summary closure table](#5-constitutive-chemistry--durability-closures)
   - [5.1 Nanoscale DLVO & ITZ](#51-nanoscale-dlvo-slurry--itz-boundary-mechanics)
@@ -106,8 +104,7 @@ Categorical ports with real symbols.
 - [§7 Build and CI parity](#7-build-and-ci-parity)
   - [Integrator commands & feature matrix](#integrator-commands--feature-matrix)
   - [Feature flags](#feature-flags)
-- [§8 Deep documentation and citations](#8-deep-documentation-and-citations)
-  - [Linked docs list in §8 body](#8-deep-documentation-and-citations)
+- [§8 Deep documentation and citations](#8-deep-documentation-and-citations) ([Linked docs list in §8 body](#8-deep-documentation-and-citations))
 - [§9 Agent protocol](#9-agent-protocol)
   - [9.1 Shared stack](#91-shared-stack)
   - [9.2 Hot arena vs cold edge](#92-hot-arena-vs-cold-edge)
@@ -241,12 +238,12 @@ This cartridge exposes its physical equations through multiple programmatic surf
 
 *   **Integration Surfaces:** Python Component APIs, Geometry Nodes, and standard Network Sockets.
 
-*   **Native In-Process Pipeline (Option A: `umst_concrete_cartridge` via PyO3):**
+*   **Native In-Process Pipeline (Option A: `umst_concrete_cartridge` via PyO3):** Runs inside the CAD process.
     *   **Rhino/Grasshopper:** Utilizes CPython 3.9+ components inside Grasshopper (Rhino 8+) to import the compiled extension module. It processes mesh voxelization maps directly within the GH document, converting analytical geometries to raw Signed Distance Fields (SDFs) and mapping localized structural stiffness arrays back to GH Mesh components.
     *   **Blender:** Imports `umst_concrete_cartridge` within scripted Geometry Nodes or custom python add-ons, evaluating high-resolution voxel grids concurrently via memory sharing (`ndarray` buffer pointers) to dynamically adjust sub-surf displacement modifiers.
     *   **FreeCAD:** FreeCAD macro scripts import `umst_concrete_cartridge` to run structural optimizations against the active document's OpenCASCADE topological shapes (Part/PartDesign features), bypassing slow internal FEM meshes.
 
-*   **Asynchronous Out-of-Process Pipeline (Option B: MCP over stdio):**
+*   **Asynchronous Out-of-Process Pipeline (Option B: MCP over stdio):** Runs beside the CAD process.
     *   **Mechanism:** CAD scripts or agent hosts spawn the headless `umst-mcp` server and speak **JSON-RPC over stdio** (`cargo run -p umst-mcp`). That is the verified transport in this repo (`scripts/mcp_smoke.py`).
     *   **Benefits:** Offloads constitutive / gate work from the CAD UI thread and avoids nested Python/DLL mismatches.
     *   **Proposed (not yet built in this README’s verified path):** WebSocket/TCP streaming of full voxel grids to `umst-mcp` — do not assume it exists until documented with a command + paste.
@@ -254,19 +251,21 @@ This cartridge exposes its physical equations through multiple programmatic surf
 *   **Computational Outcome:** Geometric optimization where internal material densities, local wall thicknesses, and rebar channels are scaled to satisfy structural limits under gravity. Iteration cadence tracks the underlying solver — interactive on simple mechanics surrogates, batch (minutes to hours) on full shell topology runs.
 
 *   **Honest limit:** Hero GIF and adjoint surrogates are **software** demonstrations — not physical prints or collapse-certified FEM for arbitrary boundary conditions.
+
 </details>
 
 <a id="22-material-auditing--mix-optimization"></a>
 <details>
 <summary><b>2. Material Auditing & Mix Optimization</b> (Material Researchers, Suppliers)</summary>
 
-*   **Integration Surface:** Command Line Interface (`umst-cli`).
+*   **Integration Surface:** The command line interface `umst-cli` is the entry point.
 
 *   **Mathematical Pipeline:** Leverages the `umst audit` pipeline on large-scale dataset inputs, matching empirical properties against DFT-anchored calibration profiles.
 
 *   **Computational Outcome:** Automated, high-throughput verification of compressive strength (<picture><source media="(prefers-color-scheme: dark)" srcset=" alt="f_c" src=" style="vertical-align:middle"></picture>) development curves, hydration heat profiles, and GWP footprints across batch CSV entries.
 
 *   **Honest limit:** `umst audit` matches calibration profiles and gate rules — not legal certification of supplier compliance or plant acceptance.
+
 </details>
 
 <a id="23-robotic-manufacturing--3d-printing"></a>
@@ -277,7 +276,7 @@ This cartridge exposes its physical equations through multiple programmatic surf
 
 *   **Scope:** The bullets below describe the **intended** robot–solver–CBF loop. They are **not** documented here as a completed on-machine print validation for this repository; they state how integrators can wire the cartridge when a physical line is available.
 
-*   **Robotic & Kinematic Pipeline:**
+*   **Robotic & Kinematic Pipeline:** Drives the nozzle path from the solver.
     *   **URDF Geometry Mapping:** The physical nozzle tool-center-point (TCP) and robot bounding meshes are defined via Unified Robot Description Format (URDF). Forward Kinematics (FK), calculated via `tf2` transforms, maps the dynamic spatial position of the nozzle directly to active coordinates in the UMST 3D voxel grid.
     *   **Closed-Loop Trajectory Correction (IK):** When the Thermodynamic Control Barrier Function (CBF) detects localized shear-yield limits or structural slump risks, the engine computes spatial gradient adjustments (<picture><source media="(prefers-color-scheme: dark)" srcset=" alt="\Delta x, \Delta y, \Delta z" src=" style="vertical-align:middle"></picture>). These Cartesian correction vectors are passed to the robot's Inverse Kinematics (IK) engine (e.g., `MoveIt2` or analytical IK solvers) to produce joint-angle deltas (<picture><source media="(prefers-color-scheme: dark)" srcset=" alt="\Delta \theta" src=" style="vertical-align:middle"></picture>) for the physical manipulators (6-DOF arms, modular gantries). Per-cycle latency is set by the printability/buckling solver — sub-second on small grids; rises with mesh size.
     *   **Continuous Sensor Fusion:** Streams material feedback (nozzle extrusion pressure, mix temperature) into the material state tensor so the solver updates its curing-kinetics estimate against actual print conditions on every cycle.
@@ -287,6 +286,7 @@ This cartridge exposes its physical equations through multiple programmatic surf
 *   **Honest limit:** Closed-loop print on real hardware is an **integration target** — not a completed TYTO field campaign in this repository; WebSocket MCP streaming remains Proposed.
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=" alt="sequenceDiagram" src=" style="max-width:100%;height:auto"></picture></p>
+
 </details>
 
 <a id="24-structural-verification--systems-integration"></a>
@@ -302,6 +302,7 @@ This cartridge exposes its physical equations through multiple programmatic surf
 *   **Computational Outcome & Improvement Potential:** Deterministic execution via the C ABI — stress-tensor lookups and multi-species transport run at native binding speeds, while spatial shell optimizations (full DEC) are batch runs measured in minutes-to-hours per [`docs/Solver-Status.md`](docs/Solver-Status.md). Future work may add an **optional GPU-backed** path for inner-loop spatial solvers where the deployment toolchain supports it; **default validation and CI remain CPU-oriented** today.
 
 *   **Honest limit:** Optional GPU paths are **not** CI-default; DEC conservation and gate behavior are validated on CPU-oriented workflows in this repo.
+
 </details>
 
 ---
@@ -378,6 +379,7 @@ The core library (`crates/umst-concrete-cartridge/src/physics/`) holds **25** co
     <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=")^m"><img alt="E_{\text{ITZ}} = E_{\text{paste}} \cdot \left( \frac{1 - \phi_{\text{ITZ}}}{1 - …" src=")^m" style="max-width:100%;height:auto"></picture></p>
     
     Where <picture><source media="(prefers-color-scheme: dark)" srcset=" alt="\psi_0" src=" style="vertical-align:middle"></picture> is surface potential, <picture><source media="(prefers-color-scheme: dark)" srcset=" alt="\kappa^{-1}" src=" style="vertical-align:middle"></picture> is Debye length, <picture><source media="(prefers-color-scheme: dark)" srcset=" alt="A_H" src=" style="vertical-align:middle"></picture> is the Hamaker constant, <picture><source media="(prefers-color-scheme: dark)" srcset=" alt="D" src=" style="vertical-align:middle"></picture> is separation distance, and <picture><source media="(prefers-color-scheme: dark)" srcset=" alt="\phi" src=" style="vertical-align:middle"></picture> is the localized volume fraction of porosity.
+
 </details>
 
 <a id="52-long-term-creep-compliance--capillary-shrinkage"></a>
@@ -392,6 +394,7 @@ The core library (`crates/umst-concrete-cartridge/src/physics/`) holds **25** co
     <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=")%20=%20\epsilon_{\infty}%20\cdot%20\left(%201%20-%20\text{RH}(t)^n%20\right)%20\quad%20\text{where}%20\quad%20P_{\text{cap}}%20=%20-%20\frac{\rho%20R%20T}{M}%20\ln(\text{RH})"><img alt="\epsilon_{\text{sh}}(t) = \epsilon_{\infty} \cdot \left( 1 - \text{RH}(t)^n \rig…" src=")%20=%20\epsilon_{\infty}%20\cdot%20\left(%201%20-%20\text{RH}(t)^n%20\right)%20\quad%20\text{where}%20\quad%20P_{\text{cap}}%20=%20-%20\frac{\rho%20R%20T}{M}%20\ln(\text{RH})" style="max-width:100%;height:auto"></picture></p>
     
     Where <picture><source media="(prefers-color-scheme: dark)" srcset=" alt="t_0" src=" style="vertical-align:middle"></picture> is the age at loading, <picture><source media="(prefers-color-scheme: dark)" srcset=" alt="\tau_i" src=" style="vertical-align:middle"></picture> are relaxation times, and <picture><source media="(prefers-color-scheme: dark)" srcset=" alt="P_{\text{cap}}" src=" style="vertical-align:middle"></picture> is internal capillary tension.
+
 </details>
 
 <a id="53-calcite-crystallization--self-healing-kinetics"></a>
@@ -400,13 +403,14 @@ The core library (`crates/umst-concrete-cartridge/src/physics/`) holds **25** co
 
 **Retraction** (A1 / honesty): Prior README text described a calcite precipitation ODE \(dm_{\text{calcite}}/dt\). **That equation is not what the code implements.** Open [`self_heal.rs`](crates/umst-concrete-cartridge/src/physics/self_heal.rs).
 
-*   **Behaviour of the code** (`transform_healing_observable_state`, lines 20–52; public API `SelfHealEngine::compute_healing_potential`, lines 75–85):
+*   **Behaviour of the code** (`transform_healing_observable_state`, lines 20–52; public API `SelfHealEngine::compute_healing_potential`, lines 75–85) is as follows:
     1. `unhydrated_fraction = clamp_min(1 − degree_hydration, 0)`
     2. `moisture_factor` from internal RH (boost when RH ≳ 0.8, clamped to \([0,1]\))
     3. `nano_boost = 1 + 0.5 · nano_dosage`
-    4. **Output:** `healing_potential = clamp(unhydrated_fraction · moisture_factor · nano_boost, 0, 1)` — a normalized **potential** field, not calcite mass and not ion concentrations.
+    4. **Output:** `healing_potential = clamp(unhydrated_fraction · moisture_factor · nano_boost, 0, 1)` — a normalized **potential** field, not calcite mass and not ion concentrations
 *   **Formal status in source:** `formal_status: Empirical`; envelope noted as boundary profile (see file header comments, lines 56–61).
 *   **Not implemented here:** mechanistic \(K_{sp}\) calcite kinetics, bacteria, or capsule systems. Do not treat this module as a chemistry solver.
+
 </details>
 
 <a id="54-robotic-printability--buckling-limit-envelopes"></a>
@@ -419,6 +423,7 @@ The core library (`crates/umst-concrete-cartridge/src/physics/`) holds **25** co
     <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=")%20=%20\tau_{y0}%20+%20R_{\text{th}}%20\cdot%20t%20\quad%20\Longrightarrow%20\quad%20P_{\text{buckling}}%20=%20\frac{\pi^2%20E(t)%20I}{4%20H(t)^2}"><img alt="\tau_y(t) = \tau_{y0} + R_{\text{th}} \cdot t \quad \Longrightarrow \quad P_{\te…" src=")%20=%20\tau_{y0}%20+%20R_{\text{th}}%20\cdot%20t%20\quad%20\Longrightarrow%20\quad%20P_{\text{buckling}}%20=%20\frac{\pi^2%20E(t)%20I}{4%20H(t)^2}" style="max-width:100%;height:auto"></picture></p>
     
     Where <picture><source media="(prefers-color-scheme: dark)" srcset=" alt="\tau_{y0}" src=" style="vertical-align:middle"></picture> is initial yield stress, <picture><source media="(prefers-color-scheme: dark)" srcset=" alt="R_{\text{th}}" src=" style="vertical-align:middle"></picture> is the structuration rate (thixotropic buildup), <picture><source media="(prefers-color-scheme: dark)" srcset=")"><img alt="E(t)" src=")" style="vertical-align:middle"></picture> is aging Young’s modulus, <picture><source media="(prefers-color-scheme: dark)" srcset=" alt="I" src=" style="vertical-align:middle"></picture> is moment of inertia, and <picture><source media="(prefers-color-scheme: dark)" srcset=")"><img alt="H(t)" src=")" style="vertical-align:middle"></picture> is total height of the printed element.
+
 </details>
 
 <a id="55-global-warming-potential-gwp--dynamic-sequestration"></a>
@@ -431,6 +436,7 @@ The core library (`crates/umst-concrete-cartridge/src/physics/`) holds **25** co
     <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset=")%20=%20\sum%20w_i%20g_i%20-%20\int_A%20\int_0^x%20C_{\text{seq}}%20\cdot%20\text{erfc}\left(\frac{x}{2\sqrt{D_{\text{CO}_2}%20t}}\right)%20\,%20dx%20\,%20dA"><img alt="\text{Net CO}_2(t) = \sum w_i g_i - \int_A \int_0^x C_{\text{seq}} \cdot \text{e…" src=")%20=%20\sum%20w_i%20g_i%20-%20\int_A%20\int_0^x%20C_{\text{seq}}%20\cdot%20\text{erfc}\left(\frac{x}{2\sqrt{D_{\text{CO}_2}%20t}}\right)%20\,%20dx%20\,%20dA" style="max-width:100%;height:auto"></picture></p>
     
     Where <picture><source media="(prefers-color-scheme: dark)" srcset=" alt="w_i" src=" style="vertical-align:middle"></picture> is constituent mass, <picture><source media="(prefers-color-scheme: dark)" srcset=" alt="g_i" src=" style="vertical-align:middle"></picture> is unit carbon intensity, <picture><source media="(prefers-color-scheme: dark)" srcset=" alt="D_{\text{CO}_2}" src=" style="vertical-align:middle"></picture> is carbon dioxide diffusion coefficient in carbonated concrete, and <picture><source media="(prefers-color-scheme: dark)" srcset=" alt="C_{\text{seq}}" src=" style="vertical-align:middle"></picture> is maximum carbon capture capacity per unit volume.
+
 </details>
 
 ---
@@ -578,10 +584,10 @@ For rigorous validation reports, exact mathematical constitutive equations, and 
 
 **Manifold formal stack** (shared — do not duplicate counts here): the composed Lean export lock lives only on the manifold:
 
-- **SSOT file:** ``umst-manifold/artifacts/catalog.lock.json``
-- **Fields:** `module_count`, `upstream_catalog_digest_hex`, `fiber_pins[].{repo,module_count,catalog_digest_hex}`
+- **SSOT file:** The file is ``umst-manifold/artifacts/catalog.lock.json``
+- **Fields:** These are `module_count`, `upstream_catalog_digest_hex`, `fiber_pins[].{repo,module_count,catalog_digest_hex}`
 - **Traceability:** ``umst-manifold/docs/claims-vs-proofs.md``; verify via `bash scripts/verify_umst_stack.sh` on a manifold checkout (``VERIFY.md``)
-- **Deep cartridge ↔ gate mapping:** [`docs/FORMAL_GROUNDING_AUDIT.md`](docs/FORMAL_GROUNDING_AUDIT.md)
+- **Deep cartridge ↔ gate mapping:** The mapping is in [`docs/FORMAL_GROUNDING_AUDIT.md`](docs/FORMAL_GROUNDING_AUDIT.md)
 
 **Concrete-owned numeric claim:** **25** constitutive modules under `crates/umst-concrete-cartridge/src/physics/` excluding `mod.rs` (listing pasted in §5).
 
@@ -639,9 +645,9 @@ Build: `cargo build -p umst-mcp --features agent-layer`. Calibration promotion r
 The working contract is load-bearing.
 
 * **No statistical interpolation of physics.** Constitutive answers come from solvers / predict — not guessed.
-* **Ground every constant; respect second-law composition.** See [§1.2](#12-grounding-contract).
+* **Ground every constant; respect second-law composition.** See [§1.2](#12-grounding-contract) for the grounding contract.
 * **Call tools; don’t invent physics.** Use MCP / CLI / Python surfaces; on REJECT follow remediation.
-* **Follow gradients** where `umst_concrete_cartridge` / façade APIs expose them — prefer physics gradients over blind grid search.
+* Follow **gradients** where `umst_concrete_cartridge` / façade APIs expose them — prefer physics gradients over blind grid search.
 
 ### 9.5 Goals and actions
 
@@ -688,7 +694,7 @@ Results and findings.
 *What is actually shown in this repository today is **software**: solvers, audits, notebooks, MCP tools, and structural surrogates. A **physical** print with extruder feedback closed through this cartridge is **not** a completed TYTO deliverable here — the bullets below are what the stack **is designed to demonstrate** once integrated with hardware and plant workflows.*
 
 - **A physics-bound concrete cartridge on commodity hardware.** Hydration kinetics, Vinet bulk modulus, viscoplastic yield, and carbon accounting resolve through the **UMST carrier**, gated by the thermodynamic admissibility gate. Predictions are anchored in calibrated constitutive structure rather than unconstrained ML extrapolation.
-- **Differentiable carbon is a real design lever** where wired into the gradient graph — GWP descends with mechanical objectives when that path is enabled; the gate still does not replace FEM collapse analysis.
+- Differentiable carbon is a **real design lever** where wired into the gradient graph — GWP descends with mechanical objectives when that path is enabled; the gate still does not replace FEM collapse analysis.
 - **Print-time gating we aim to validate on hardware.** The CBF can reject trajectories that violate localized yield or buckling limits in simulation — **we do not claim** slump failures have already been turned from catastrophic to graceful on a production extruder using only this repo.
 - **Surfaces match audience.** CLI, Python (`umst_concrete_cartridge`), stdio MCP, FFI — one cartridge, four entry points (not four invented “engines”).
 
@@ -697,7 +703,7 @@ Results and findings.
 - **The cement literature often fits curves that wear physics’ clothes.** Anchoring to Vinet / DFT / measured profiles is how OOD binders stay inside an envelope.
 - **Print-time gating should beat upstream simulation — in principle.** That story is carried by **models and timing arguments**, not by a TYTO-led physical print log in this repo.
 - **Industrial resistance is supplier-shaped, not math-shaped.** Cost and logistics often gate adoption before carbon and admissibility.
-- **Admissibility-first generalizes better than accuracy-first.** MAE-optimized slices break on OOD mixes; the gate’s physics frame does not invent a second physics for “out of distribution.”
+- **Admissibility-first generalizes better than accuracy-first.** MAE-optimized slices break on OOD mixes; the gate’s physics frame does not invent a second physics for “out of distribution”.
 
 In practice, the cartridge is a **software** runtime: mixes and **simulated** print paths that violate the physical envelope are blocked at gate time in integrated tooling; **field deployment and physical print validation remain the integrator’s and plant’s responsibility** until we publish an explicit hardware campaign tied to this stack.
 
